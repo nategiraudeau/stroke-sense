@@ -146,7 +146,7 @@ The HTML report is one file. It starts with the primary values and an LLM summar
 
 A value less than 0 is before the crew median. A value more than 0 is after the crew median. `R1` to `R8` are model track IDs. They are not seat numbers that a person examined.
 
-For this demo, StrokeSense uses stored measured values for all 200 frames of the clip. It does no pose analysis during a demo. Qwen makes new coaching text for each new demo. The demo also uses stored coaching text for six of the eight rowers. Your videos always get a full pose analysis. Refer to the [guest demo contract](infra/aws/GUEST_DEMO.md) and the [sample worker deployment](infra/aws/SAMPLE_WORKER.md).
+For this demo, StrokeSense uses stored measured values for all 200 frames of the clip. It does no pose analysis during a demo. Qwen makes new coaching text for each new demo. The demo also uses stored coaching text for six of the eight rowers. Your videos always get a full pose analysis. Refer to the [guest demo contract](infra/aws/README.md#worker-limits) and the [sample worker deployment](infra/aws/README.md#worker-limits).
 
 </details>
 
@@ -462,7 +462,7 @@ The reviewer study is a different project. We keep the previous Render code and 
 > [!CAUTION]
 > Do not deploy a different Render service without approval from the operator. Do not make AWS infrastructure or enable processing with a cost without approval from the operator. If you do these steps, you can cause unwanted costs.
 
-**Documents for operators:** [AWS infrastructure](infra/aws/README.md) · [Upload policy](infra/aws/FREE_UPLOAD_POLICY.md) · [Guest demo](infra/aws/GUEST_DEMO.md) · [Sample worker](infra/aws/SAMPLE_WORKER.md) · [Prepared sample verification](strokesense/strokesense/sample_data/README.md). The previous Render deployment documents are only for information.
+**Documents for operators:** [AWS infrastructure](infra/aws/README.md) · [Upload policy](https://github.com/nategiraudeau/stroke-sense/blob/f6458a374b156f627748c5891a27f9afff17da38/infra/aws/FREE_UPLOAD_POLICY.md) · [Guest demo](infra/aws/README.md#worker-limits) · [Sample worker](infra/aws/README.md#worker-limits) · [Prepared sample verification](https://github.com/nategiraudeau/stroke-sense/blob/f6458a374b156f627748c5891a27f9afff17da38/strokesense/strokesense/sample_data/README.md). The previous Render deployment documents are only for information.
 
 </details>
 
@@ -477,10 +477,10 @@ The reviewer study is a different project. We keep the previous Render code and 
 - [x] Sign-in, uploads, limits, a list of analyses and a free demo on AWS
 - [ ] A library of cues with approval from coaches
 - [ ] A text validator. It will examine the seat IDs, stroke IDs, measured values and cue IDs before StrokeSense shows a report.
-- [ ] Validation on typical video with labels from coaches ([study template](docs/ALPHA_7_ROWERS_VALIDATION.md))
+- [ ] Validation on typical video with labels from coaches ([study template](docs/reviewer-study.md#measure-report-usefulness))
 - [ ] Premium with faster results
 
-The open items are not in the live service. For the eight project criteria, refer to the [selected startup proposal](README-startups/readme-startupSelected.md).
+The open items are not in the live service. For the eight project criteria, refer to the [selected startup proposal](https://github.com/nategiraudeau/stroke-sense/blob/bafc53beb7a8990ebebf81a5b9a33146a1add922/README-startups/readme-startupSelected.md).
 
 ---
 
