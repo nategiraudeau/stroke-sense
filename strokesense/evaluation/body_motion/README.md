@@ -9,14 +9,14 @@ The original implementation is preserved in `baseline_kinematics.py`.
 - Select a fixed anatomical chain from torso/arm/knee confidence, excluding the
   typically hidden ankles from the side decision. No left/right joint splicing.
 - Use confidence-weighted centered quadratic fits. Uniform-confidence clean
-  trajectories retain the previous Savitzky–Golay behavior, including endpoints.
+  trajectories keep the previous Savitzky–Golay behavior, including endpoints.
 - Filter body shape relative to the hip so different joint confidence weights
   cannot turn shared camera translation into apparent body motion.
 - Reject only isolated, large, joint-specific reversals with temporal support.
   Shared camera jumps and ambiguous clusters of inconsistent estimates are not
   rejected. Rejected detections become gaps, with existing bounded interpolation
   recorded as estimates, never as direct observations.
-- Retain rejection masks in `Kinematics`, preserve them when slicing, and record
+- Keep rejection masks in `Kinematics`, preserve them when slicing, and record
   their counts and the conditioning version in the existing measurement JSON.
 
 No anatomical lengths are forced, no ideal stroke is imposed, and real slow
@@ -121,9 +121,7 @@ this added inference cost. Production remains unchanged by this experiment.
 Private input/output evidence is in `results/body-motion-evaluation/temporal-flow/`:
 per-case vote arrays and validity masks, source-pixel comparison, and results JSON.
 Repeated neighboring predictions can share a localization bias; a consistent flow
-round trip is not proof of anatomical correctness. Next localization work should
-focus on distinguishing anatomical-side/limb ambiguity and improving direct pose
-estimates, rather than assuming temporal agreement implies accuracy.
+round trip can give consistent results even if the model selects the wrong limb or side.
 
 ## Horizontal-reflection consistency experiment
 
@@ -145,7 +143,7 @@ segments as unavailable angles. The old epsilon denominator returned a fabricate
 fabricated upright torso/thigh. Separate unit-vector normalization also removes
 an arbitrary dependence on coordinate scale. A collapsed torso cannot count as
 visible motion supporting a stroke. No new limb-length or ideal-form assumption
-is introduced; finite nonzero segments retain their projected angles.
+is introduced; finite nonzero segments keep their projected angles.
 
 Four `test_angle_geometry.py` regressions cover analytic angles across coordinate
 scales, coincident and nonfinite endpoints, and high-confidence collapsed torsos.
@@ -177,10 +175,7 @@ more complete pose of the same person. Several anchors within each tile repeat
 these predictions; they are not independent votes.
 
 CPU and configured-provider replays agree on this behavior; minor numerical
-changes can change the winner when scores are close. A crop-edge-aware duplicate
-preference is a justified next candidate, but must preserve partial-only detections
-and distinguish genuinely overlapping rowers. No new suppression rule is adopted
-yet. Private raw candidates, crop bounds, arrays, source comparisons and replay
+changes can change the winner when scores are close. Private raw candidates, crop bounds, arrays, source comparisons and replay
 results are under `results/body-motion-evaluation/torso-candidates/`.
 
 ## Crop-boundary preference adopted

@@ -31,7 +31,7 @@ python -m strokesense.coaching_cli --metrics /private/results/metrics.json --cue
 `metrics.json` must contain the versioned `evidence` snapshot produced by
 the analyzer. The separate cue JSON is a mapping from cue ID to an object with
 `fault_codes`, `review_status="approved"`, and nonblank `reviewed_by`.
-The runner cannot independently verify that these review assertions are real.
+The runner cannot independently make sure that these review assertions are real.
 Unreviewed analyzer evidence remains **withheld**, even if a candidate and cue
 file claim approval. The candidate array is deterministic offline input, **not
 a live LLM response**; the output labels it `mode="offline_fixture"`.

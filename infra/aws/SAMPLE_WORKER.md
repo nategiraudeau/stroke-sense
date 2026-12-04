@@ -26,7 +26,7 @@ runs for a matched sample. Qwen2.5-1.5B-Instruct reuses the six verified
 rower responses and generates coaching for the remaining two rowers and
 the crew summary in a bounded, isolated subprocess. The final validated
 report records separate preparation and live-generation provenance. The HTML explicitly identifies prepared
-measurements; failed Qwen generation retains a clearly labelled measured
+measurements; failed Qwen generation keeps a clearly labelled measured
 fallback. Other videos never match the demo hash and are analyzed normally.
 A byte-identical copy of the public sample can reuse the same public bundle.
 

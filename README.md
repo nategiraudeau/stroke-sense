@@ -41,7 +41,7 @@
 <div align="center">
   <img src="docs/readme/annotated-crew.gif" alt="StrokeSense annotated video. Eight rowers have the labels R1 to R8. Each rower has a skeleton and a phase label." width="92%">
   <br>
-  <sub><b>This is live output. It is not a mock-up.</b> These five seconds of annotated video come from the public demo. StrokeSense selects the eight rowers and gives them the model IDs <code>R1</code> to <code>R8</code>. The video shows the body angles and the drive and recovery labels. It also shows the catch offset of each seat from the crew median.</sub>
+  <sub><b>Output from the live demo.</b> These five seconds of annotated video come from the public demo. StrokeSense selects the eight rowers and gives them the model IDs <code>R1</code> to <code>R8</code>. The video shows the body angles and the drive and recovery labels. It also shows the catch offset of each seat from the crew median.</sub>
 </div>
 
 <br>
@@ -77,14 +77,14 @@ Ten fault rules find possible technique faults. The report shows the frames that
 </table>
 
 <div align="center">
-  <img src="docs/readme/features.jpg" alt="The website section about the functions of StrokeSense" width="100%">
+  <img src="docs/readme/features.jpg" alt="The functions of StrokeSense" width="100%">
 </div>
 
 ---
 
 ## A typical analysis, from start to end
 
-We made all the screenshots below on the **live site on December 3, 2026**. We clicked *Try the demo video* for the 20-second clip of an eight-person crew. We did not use an account and we did not change the results. You will get the same results.
+These screenshots show the public demo on December 3, 2026. Select “Try the demo video” to see the 20-second clip of an eight-person crew. You can start the demo without an account.
 
 ### 1. Select the video
 
@@ -450,16 +450,16 @@ stroke-sense/
 | Branch | Function |
 | --- | --- |
 | `main` | Primary development and deployment branch: project source, public documentation, CI, and the production source for the analyzer on AWS and Vercel |
-| `dev-consolidated` | Integration branch. Feature pull requests go here first for verification (CI and Render demo). Then you merge it into `main`. |
+| `dev-consolidated` | Integration branch. Feature pull requests go here first for verification (CI and Render demo). Then integrate the branch into `main`. |
 | `aws-dev` | Previous mirror of `main`. Do not use this branch for development or deployment. |
 | `strokesense-render-live` | Configuration for the previous Render analysis service |
 
-The public Vercel project `strokesense-review` deploys `website-aws-dev/` from `main`. Open feature pull requests against `dev-consolidated`. CI operates on the two branches.
+The public Vercel project `strokesense-review` deploys `website-aws-dev/` from `main`. Open pull requests for new functions against `dev-consolidated`. CI operates on the two branches.
 
 The reviewer study is a different project. We keep the previous Render code and blueprints for their services. The public analyzer does not use Render. A branch sync does not move videos, reports or reviewer data.
 
 > [!CAUTION]
-> Do not deploy a different Render service without approval from the operator. Do not make AWS infrastructure or enable processing with a cost without approval from the operator. If you do these steps, you can cause unwanted costs.
+> Get approval from the operator before you deploy a different Render service. Get approval before you use AWS resources that add costs.
 
 **Documents for operators:** [AWS infrastructure](infra/aws/README.md) · [Upload policy](infra/aws/FREE_UPLOAD_POLICY.md) · [Guest demo](infra/aws/GUEST_DEMO.md) · [Sample worker](infra/aws/SAMPLE_WORKER.md) · [Prepared sample verification](strokesense/strokesense/sample_data/README.md). The previous Render deployment documents are only for information.
 
@@ -479,7 +479,7 @@ The reviewer study is a different project. We keep the previous Render code and 
 - [ ] Validation on typical video with labels from coaches ([study template](docs/ALPHA_7_ROWERS_VALIDATION.md))
 - [ ] Premium with faster results
 
-The unchecked items are planned.
+Open items show changes for later releases.
 
 ---
 

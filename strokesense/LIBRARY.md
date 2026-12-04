@@ -8,7 +8,7 @@ Start the library-enabled version from the outer `strokesense` directory:
 
 Stop the previous server first. This is deliberately **`strokesense.library`**, not `strokesense.web`. The new launcher reuses the existing upload, eight-rower selection, jobs, reports and evidence server and adds library management. The old launcher remains compatible but does not include this management page. No extra package is needed beyond the existing application dependencies.
 
-Open `http://127.0.0.1:8766/library` or choose **Manage library** in the application navigation. The list includes Granted, Denied and Unverified entries. Clips without analysis permission are shown as metadata-only cards; their footage is not previewed. Entries use a short content ID, import date, file size and camera label, because the existing registry does not retain the original upload filename.
+Open `http://127.0.0.1:8766/library` or choose **Manage library** in the application navigation. The list includes Granted, Denied and Unverified entries. Clips without analysis permission are shown as metadata-only cards; their footage is not previewed. Entries use a short content ID, import date, file size and camera label, because the existing registry does not keep the original upload filename.
 
 ## Why a saved upload may seem to disappear
 
@@ -106,7 +106,7 @@ clip requires `id`, `title`, `duration`, `video` and `analysis.version`.
 `provenance`, `report`, `metrics`, `annotated` and `poster` are optional. All file
 paths are relative to the manifest directory. A field pointing to a missing
 file is an invalid pack; omit fields for outputs that were never produced.
-An explicit diagnostic HTML report is also supported and retains its
+An explicit diagnostic HTML report is also supported and keeps its
 `analysis.status: "unavailable"` label.
 
 The importer validates the pack before copying. It rejects path traversal,

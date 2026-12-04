@@ -98,7 +98,7 @@ change IAM/capacity/schedules, edit balances, or submit a test analysis.
 
 ## Interrupted updates and Terraform
 
-If an operation fails, retain the ZIP and run Check again. A timed-out code
+If an operation fails, keep the ZIP and run Check again. A timed-out code
 upload might already have succeeded; a retry verifies the package hash and
 skips an identical deployed package. No automatic rollback disables weekly
 allowances or restores old code. Each write is guarded by the API revision,

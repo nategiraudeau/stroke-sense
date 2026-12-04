@@ -15,7 +15,7 @@ pool issuer, audience, and JWT scopes as appropriate. Authenticate **every**
 user-data route. Only `GET /health` is public; feedback also requires sign-in.
 Lambda uses the verified
 `requestContext.authorizer.jwt.claims.sub` as the account key; it does not trust
-user IDs from incoming JSON. Do not expose this Lambda directly via a public
+user IDs from incoming JSON. Do not expose this Lambda directly through a public
 Function URL or attach additional routes without their authorizer. The AWS execution role
 provides credentials to boto3; never ship AWS keys to Vercel or the browser.
 
@@ -167,18 +167,18 @@ Counter keys use the full SHA-256 of the verified Cognito subject under
 `__strokesense_cpu_admissions__/account/<hash>/day|month/<period>`. Filenames,
 email, and JSON `user_id` fields cannot select a different account's counters.
 The old aggregate rows are retained but never read or incremented by this
-policy. Existing submitted/submitting/running jobs retain their state and
+policy. Existing submitted/submitting/running jobs keep their state and
 finish without a new account charge; new account counters begin at rollout.
 Each new submission atomically increments both owner counters with its
 uploaded-to-submitting transition. Retries cannot consume two slots. Failed
-or ambiguous Batch attempts retain a submission slot. Legacy jobs still return
+or ambiguous Batch attempts keep a submission slot. Legacy jobs still return
 their reserved bytes on failure; new per-video jobs have no byte reservation
 to refund. Aborting an unsubmitted upload consumes no submission slot.
 
 The legacy settings names `CPU_GLOBAL_DAILY_LIMIT` and
 `CPU_GLOBAL_MONTHLY_LIMIT` are retained for deployment compatibility but now
 configure independent account limits. The rollout sets the former to `15` and
-retains the existing monthly value of `50`. No new DynamoDB table, index or IAM
+keeps the existing monthly value of `50`. No new DynamoDB table, index or IAM
 permission is required. `/health.analysis_admission` advertises
 `{policy_version:"account-v1",scope:"account",daily_limit:15,monthly_limit:50}`
 after that configured code is deployed. These submission counts continue to
@@ -238,12 +238,12 @@ worker must be updated before this gate is enabled; see
   uploads before using a slot. Existing API throttling, the one-hour upload
   expiry, scheduled cleanup (bounded to 25 records per state per invocation)
   and S3 lifecycle limit exposure over time; they do not impose a per-account
-  pending-upload count. Removing the aggregate byte cap deliberately retains
+  pending-upload count. Removing the aggregate byte cap deliberately keeps
   that existing submission accounting and does not add a new storage quota.
 - Report links are presigned for at most 15 minutes and are accessible only
   before **72 hours (free)** or **30 days (paid)** after successful settlement.
   API checks expiry server-side. S3 lifecycle/deletion policy should also
-  physically remove expired data; don't rely on URL expiration alone.
+  physically remove expired data; do not rely on URL expiration alone.
 - A missing report after Batch success is treated as failure, and any actual
   legacy byte or paid credit reservation is refunded. The worker exits nonzero
   on decoding failures, invalid measurement

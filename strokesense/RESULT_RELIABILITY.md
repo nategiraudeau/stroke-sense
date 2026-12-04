@@ -24,7 +24,7 @@ The reported VP80 tag warning alone did not establish the original Windows serve
 
 Raw per-rower stroke rates remain unchanged. The report, console and video HUD can show an **estimated shared crew cadence** supported by several rowers, including how many rowers and cycles support it.
 
-Each supporting rower needs at least two valid cycles with bounded variability. For an eight-person crew at least three eligible rowers must agree, and the supporting set must be a strict majority of eligible rowers. Agreement is within max(2spm,10% of the candidate centre). The shared rate is the median of supporting per-rower medians. Singles/doubles and insufficient agreement retain explicit unavailable states where needed.
+Each supporting rower needs at least two valid cycles with bounded variability. For an eight-person crew at least three eligible rowers must agree, and the supporting set must be a strict majority of eligible rowers. Agreement is within max(2spm,10% of the candidate centre). The shared rate is the median of supporting per-rower medians. Singles/doubles and insufficient agreement keep explicit unavailable states where needed.
 
 A45spm estimate from one cycle among several33–35spm multi-cycle estimates is labeled **Unconfirmed: fewer than 2 cycles**. It is not silently changed to34. Repeated outliers are labeled inconsistent with the crew estimate. Zero-cycle rowers are not assigned invented rates. Raw rates and qualifications remain available for inspection.
 

@@ -36,7 +36,7 @@ selection changes have been made as part of this audit.
 same phase selection. Catch candidates and their refinement are unchanged. A
 cycle uses hand reach for finish only if `measurement.segment_supported` passes
 (the existing observed-fraction, amplitude, and noise gates) and the candidate
-minimum and its neighbors are observed. Otherwise it retains the mixed cue.
+minimum and its neighbors are observed. Otherwise it keeps the mixed cue.
 Existing visibility and drive-fraction acceptance bounds still apply. Fractional
 finish refinement uses the signal that actually selected that finish.
 
@@ -55,7 +55,7 @@ cycles on the five cached segments are 30, 18, 65, 53, 35, compared with baselin
 
 Three analytic regression tests demonstrate that a knee plateau with a spurious
 minimum no longer displaces a supported hand finish, missing hand evidence cannot
-override the mixed cue, and clean aligned cues retain their timings. The full
+override the mixed cue, and clean aligned cues keep their timings. The full
 suite ran 796 tests with only the same ten pre-existing application failures;
 all four standalone legacy rowing/fault checks pass. Logs are private under
 `results/event-evaluation/finish-full-tests.log`.

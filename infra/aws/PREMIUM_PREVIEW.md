@@ -97,7 +97,7 @@ The helper performs these operations in order:
    and API integration.
 6. Update reconciler and API code with revision guards and stable readiness
    checks. Preserve each function's existing environment and the API's active
-   weekly policy; the reconciler may legitimately retain its older mode while
+   weekly policy; the reconciler may legitimately keep its older mode while
    settling both kinds of ledger records.
 7. Switch the API to the verified worker definition and enable only the private
    preview gate for the verified subject. Read back the dependencies, functions,
@@ -171,7 +171,7 @@ ECR password only through standard input.
 
 | Diagnostic | Next check |
 | --- | --- |
-| `authentication_expired` / `authentication_required` | Refresh the existing AWS profile and inspect Docker's credential store. A later Deploy obtains a new registry login. |
+| `authentication_expired` / `authentication_required` | Refresh the existing AWS profile and inspect Docker's credential store. A later Deploy gets a new registry login. |
 | `credential_store` | Check Docker Desktop's credential helper without sharing its auth configuration. |
 | `registry_access_denied` | Check the current principal's push permissions on the existing repository; the message may name an action such as `ecr:PutImage`. |
 | `network_timeout` / `transfer_interrupted` / `dns_resolution` / `proxy_connection` | Check Docker Desktop's network, DNS, VPN, and proxy configuration. |

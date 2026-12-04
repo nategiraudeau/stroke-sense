@@ -17,7 +17,7 @@ described in [PREMIUM_PREVIEW.md](PREMIUM_PREVIEW.md).
 ## Architecture
 
 1. **Vercel** (separate `strokesense-aws-dev.vercel.app` project): static SPA;
-   users sign in with Google via **Amazon Cognito User Pools**, OAuth 2.0
+   users sign in with Google through **Amazon Cognito User Pools**, OAuth 2.0
    authorization code with PKCE, then present a Cognito JWT to API Gateway.
 2. **API Gateway HTTP API** validates Cognito JWTs for all user operations;
    a small **Lambda** owns sessions, upload integrity, records, quotas,
@@ -61,7 +61,7 @@ required model benchmarks and EC2/ECS scheduling risks.
 | Free aggregate upload bytes | No aggregate byte cap after the per-video rollout | New jobs use `per-video-v1`; previous byte-ledger jobs still settle against their original policy |
 | Free single video | 100,000,000 bytes | API validation before issuing S3 multipart signatures |
 | Paid single video | 750,000,000 bytes | API code limit; **paid billing disabled** in this stack |
-| Failed or aborted legacy free video | Refund its original reserved bytes | API `POST /uploads/abort` and failed Batch status reconciliation retain the original ledger |
+| Failed or aborted legacy free video | Refund its original reserved bytes | API `POST /uploads/abort` and failed Batch status reconciliation keep the original ledger |
 | Free report retention | 72 hours after success | API access expiry; eventual S3 lifecycle delete at 3 days |
 | Paid report retention | 30 days after success | API access expiry; eventual S3 lifecycle delete at 30 days |
 | Raw uploaded videos | Temporary | S3 lifecycle delete after 7 days; incomplete multipart after 1 day |
@@ -170,7 +170,7 @@ Before the separately approved deployment:
 1. Use a **dedicated, non-root deployment identity** with access limited to
    the StrokeSense stack and a separate state bucket. Do not create root
    access keys; browser/SSO-based temporary credentials are preferred.
-2. Obtain explicit approval to create a dedicated private S3 **state bucket**
+2. Get explicit approval to create a dedicated private S3 **state bucket**
    in `us-east-1`, outside this stack. Enable Block Public Access, versioning,
    server-side encryption, and narrowly scoped read/write permissions for
    `strokesense/aws-dev/terraform.tfstate` and its `.tflock` object. Restrict
@@ -291,7 +291,7 @@ project **only after** AWS compute is enabled and verified. Public Premium remai
 Coming soon. A server-allowlisted private preview can use the higher CPU profile
 while retaining the Free quota and storage tier; see
 [PREMIUM_PREVIEW.md](PREMIUM_PREVIEW.md). The prepared paid CPU path uses 4 vCPUs / 8 GiB / four
-inference threads, while Free retains 2 vCPUs / 4 GiB / two threads. The paid
+inference threads, while Free keeps 2 vCPUs / 4 GiB / two threads. The paid
 compute gate defaults off and cannot enable billing or grant account credits.
 See [PAID_CPU.md](PAID_CPU.md) for deployment order and local benchmarking.
 The current

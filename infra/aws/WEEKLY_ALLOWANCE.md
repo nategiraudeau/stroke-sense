@@ -97,7 +97,7 @@ You can independently read the public capability response:
 Invoke-RestMethod 'https://jzk7fbck01.execute-api.us-east-1.amazonaws.com/health' | ConvertTo-Json -Depth 4
 ```
 
-It must report `quota_ledger_version: 1` and the weekly policy above. Refresh the website after this succeeds. Until then, the website retains its current allowance wording and labels weekly availability as coming soon.
+It must report `quota_ledger_version: 1` and the weekly policy above. Refresh the website after this succeeds. Until then, the website keeps its current allowance wording and labels weekly availability as coming soon.
 
 This verification proves the deployed code and advertised allowance policy. It does not submit a video or prove that a new analysis job has completed. A normal signed-in analysis is a separate end-to-end check.
 
@@ -129,7 +129,7 @@ If activation succeeds but health verification fails, the helper restores the pr
 
 ### Retry after the old revision-check error
 
-An earlier helper could stop with `changed after this rollout's update; activation was stopped` even when the intended code update completed under a different final revision. That message alone does not establish that another operator changed the function. The corrected helper verifies the intended final contents and settings, retains revision guards on writes, and uses the settled revision for later checks.
+An earlier helper could stop with `changed after this rollout's update; activation was stopped` even when the intended code update completed under a different final revision. That message alone does not establish that another operator changed the function. The corrected helper verifies the intended final contents and settings, keeps revision guards on writes, and uses the settled revision for later checks.
 
 Pull the corrected helper into your `main` checkout and **keep the existing ZIP**. This correction changes deployment tooling, tests, and this guide; it does not change the packaged `strokesense/aws_app` source, so a ZIP built from `c9426c8` remains usable. The helper still checks every packaged source byte before any upload.
 
@@ -173,4 +173,4 @@ This mode verifies the Lambda configuration and changes only the API gate. It ca
 
 **Do not restore the older API or reconciler binaries after any weekly job has been admitted.** Old code does not understand the weekly job markers. Disabling the gate is the supported rollback: the new code continues to settle existing weekly and lifetime jobs correctly.
 
-Terraform source now expresses weekly mode as the desired state, so a later reviewed apply retains the policy after successful rollout. Keep the newly built ZIP at `infra/aws/dist/strokesense-api-lambda.zip` for that future plan. If you intentionally disable weekly mode for longer, set `free_allowance_mode = "lifetime"` in your maintained Terraform inputs before the next reviewed plan; otherwise the desired weekly setting will re-enable it. The first migration still requires the sequenced helper above.
+Terraform source now expresses weekly mode as the desired state, so a later reviewed apply keeps the policy after successful rollout. Keep the newly built ZIP at `infra/aws/dist/strokesense-api-lambda.zip` for that future plan. If you intentionally disable weekly mode for longer, set `free_allowance_mode = "lifetime"` in your maintained Terraform inputs before the next reviewed plan; otherwise the desired weekly setting will re-enable it. The first migration still requires the sequenced helper above.

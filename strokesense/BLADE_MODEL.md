@@ -6,7 +6,7 @@ This mode follows one operator-confirmed blade and asks a local vision model whe
 
 No pose/body-angle peak finder, manually coded technique-fault rules, posture curves or numerical technique grades run in this path. The model classifies images; independent code checks its schema/frame IDs and computes entry-to-entry time. Mathematical timing and validation remain deterministic. The original pose-based workflow remains separately available and is never an automatic fallback for a model failure.
 
-A run retains the longest continuous supported sequence. Six entries define five cycles: `SPM = 60 * 5 / (last_entry_time - first_entry_time)`. Five cycles meet the short-sample target, not an accuracy guarantee. Unknown/identity-lost frames, inconsistent overlapping-window answers and large sampling gaps break the sequence. Repeated underwater frames do not create new entries. Sampling bounds do NOT account for visual model error. Catch here means model-inferred blade contact, not independently labeled ground truth.
+A run keeps the longest continuous supported sequence. Six entries define five cycles: `SPM = 60 * 5 / (last_entry_time - first_entry_time)`. Five cycles meet the short-sample target, not an accuracy guarantee. Unknown/identity-lost frames, inconsistent overlapping-window answers and large sampling gaps break the sequence. Repeated underwater frames do not create new entries. Sampling bounds do NOT account for visual model error. Catch here means model-inferred blade contact, not independently labeled ground truth.
 
 ## Local setup (explicit operator installation)
 
@@ -43,7 +43,7 @@ The local endpoint is `http://127.0.0.1:11434`. The adapter refuses nonnumeric/r
 
 At most20 seconds around the reference are sampled at approximately10fps using decoded source timestamps, up to320frames and40MiB of private JPEG evidence. Requests use24-frame windows with4-frame overlaps and a fixed marked reference. Each request has a120-second bound; the existing isolated job has a3600-second upper bound. The model should classify only one reference blade, but may confuse identity/contact despite instructions. Failures never trigger heuristic fallback. Small or occluded blades may be unavailable.
 
-The report includes rate, supported cycles, unknown-frame counts, entry-time brackets and up to8 before/after picture pairs. Private `metrics.json` retains all states, source times, frame hashes, selected point, sampling settings and model digest. Source permission and content hashes are checked. Schema validation does not establish visual correctness, and agreement across windows is not independent truth. Treat the output as a hypothesis to review, not a coaching diagnosis.
+The report includes rate, supported cycles, unknown-frame counts, entry-time brackets and up to8 before/after picture pairs. Private `metrics.json` keeps all states, source times, frame hashes, selected point, sampling settings and model digest. Source permission and content hashes are checked. Schema validation does not establish visual correctness, and agreement across windows is not independent truth. Treat the output as a hypothesis to review, not a coaching diagnosis.
 
 ## Verification status
 

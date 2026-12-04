@@ -36,8 +36,6 @@ Labels contain `source_sha256`, `label_provenance`, the version4 `selection` wit
 
 The command runs the actual model and reports per-rower visibility/localization IoU against those supplied labels. Exit0 means every specified box passed IoU>=0.5 or correct absence, not general model accuracy; exit1 means a label failed; exit2 means blocked. It does not validate posture labels, contact events or SPM. Those require separate human-reviewed event/pose labels and recording/session-separated test sets. Do not use model predictions as their own ground truth.
 
-## Limits and next work
+## Limits
 
 Generic vision models can confuse identities and blade associations. Initial point matching, duplicate suppression and overlap checks are not appearance re-identification. Fixed-reference windows may still switch identities. Categorical posture output can be wrong even with correct boxes. Never interpret coverage as precision/recall, or a schema-compliant response as proven perception. Use the embedded position frames to inspect predictions, not to declare automatic approval.
-
-Issues108/103/106 stay open for real quality validation. Next: resolve model latency and run a compatible model on independently labeled same-boat frames and catches, measuring each rower's error/coverage, not just successful HTML generation.

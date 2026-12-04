@@ -27,7 +27,7 @@ available and exposes a failed feedback status.
 On deployment, an existing saved report is enriched without repeating pose
 inference. Current feedback is reused only if its input, prompt and report
 hashes still match. A fresh analysis always regenerates measurements and LLM
-feedback. The service runs one pipeline at a time and retains its latest runs.
+feedback. The service runs one pipeline at a time and keeps its latest runs.
 
 The first LLM run downloads roughly 1.1 GB of weights. Later runs use the cached
 model. The current Blueprint keeps the existing 2 CPU / 4 GB service and 2 GB

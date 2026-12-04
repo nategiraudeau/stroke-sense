@@ -24,7 +24,7 @@ Each report's validation section covers finite values, unique track IDs, ordered
 
 ## Private bundle
 
-The updated user study contains full-length source previews, refreshed annotated videos, seven provisional reports and one diagnostic. No inference runs during review. The repository intentionally excludes these private recordings and metrics; obtain the private pack from the conversation rather than publishing it to GitHub.
+The updated user study contains full-length source previews, refreshed annotated videos, seven provisional reports and one diagnostic. No inference runs during review. The repository intentionally excludes these private recordings and metrics; get the private pack from the conversation rather than publishing it to GitHub.
 
 Use the supplied updater to preserve an existing study's `.feedback` directory, or open the full package in a fresh folder for a new study. Do not distribute a folder containing participant databases or the owner key. This is not public hosting; localhost only works on the computer running the server.
 

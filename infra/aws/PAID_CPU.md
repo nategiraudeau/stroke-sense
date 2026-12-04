@@ -108,8 +108,7 @@ for example, two paid jobs plus one free job occupy all ten vCPUs. The actual
 regional Fargate quota can be lower and may cause queueing. Increasing job size
 does not itself provide queue priority.
 
-The user's existing requirement to approve additional billable AWS changes
-still applies. No Terraform apply or live paid job is part of the code change.
+Get approval from the AWS account operator before you make changes that add costs.
 
 ## Local comparison in IntelliJ PowerShell
 

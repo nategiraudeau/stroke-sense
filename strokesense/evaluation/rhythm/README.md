@@ -9,7 +9,7 @@ Both paths now share a missing-aware rhythm calculation. Lag products use only
 observed pairs at their original source-frame offsets. Pair-count correction and
 a minimum support gate handle gaps without pretending that missing samples were
 measured. Leading/trailing absence is ignored without collapsing internal gaps.
-Complete finite signals retain the previous autocorrelation strength and lag
+Complete finite signals keep the previous autocorrelation strength and lag
 taper. Existing stroke amplitude, observed-phase, and cycle-quality gates remain.
 
 Seven new regressions cover complete-signal equivalence, missing observations,

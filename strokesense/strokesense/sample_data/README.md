@@ -40,7 +40,7 @@ the prepared-sample option is enabled, so a later run still computes the tail.
 
 Each new public guest demo run uses its own job and report, with atomic shared guest budgets. Private uploads continue through the usual
 account and quota rules. A new worker image is required to activate the
-19-second boundary. Existing results retain their original provenance.
+19-second boundary. Existing results keep their original provenance.
 
 ## Reproduce the artifact
 

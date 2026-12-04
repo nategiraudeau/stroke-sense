@@ -1,66 +1,70 @@
-# Send one reviewer link to the five alpha testers
+# Send a reviewer link
 
-This feature requires a deployed HTTPS service and the complete private study.
-There is no working public URL until those are actually provisioned. A passing
-GitHub workflow is not a Render deployment. See RENDER_DEPLOY.md for setup.
+An HTTPS service and the complete private study package are necessary.
+See the [Render deployment procedure](RENDER_DEPLOY.md) for the procedure.
 
-## Owner flow
+## Prepare the study
 
-1. Deploy the Blueprint from main after authorizing Render. Review
-   the existing approved small-service/2GB configuration; avoid duplicate services.
-2. On the service's real HTTPS address, open `/setup`, authenticate with the
-   private `STROKESENSE_OWNER_KEY` from Render Environment, and upload the FULL
-   seven-video **eights-only** study package. Do not publish videos or credentials to GitHub.
-3. Open `/owner`, enter the owner key privately, and choose **Generate tester
-   link**. The current configuration requires seven recordings, seven saved reports/diagnostics,
-   original playback assets, declared model overlays, and posters before issuing a link.
-   A diagnostic explicitly stating that no analysis was produced may omit an overlay.
-   Missing files or a changed catalog block it. This is file readiness, not
-   independent model accuracy or assurance that arbitrary reports describe
-   the correct recording.
-4. Click **Copy tester link** and send only that reviewer invitation to the
-   five intended testers. Never send the owner dashboard link or owner key.
+1. Authorize Render to access the repository.
+2. Examine the approved Blueprint for the small service with 2 GB of memory.
+3. Deploy the Blueprint from `main` if there is no service.
+4. Open `/setup` on the HTTPS service.
+5. Enter the private `STROKESENSE_OWNER_KEY` from the Render environment.
+6. Upload the complete `StrokeSense-Eights-Review.zip` package with seven recordings.
+7. Set `STROKESENSE_EXPECTED_CLIPS` to seven for this study.
 
-## What the tester sees
+## Send the invitation
 
-The link opens the hosted Reports library after exchanging a signed invitation
-for a secure cookie. Testers then consent and receive separate reviewer sessions.
-The site requires no Python, Ollama, installation, model download or new inference.
-Each card offers **Open report** (or diagnostic) and **Review video** for that
-specific recording. Reviewers can switch source/annotated playback, inspect the
-saved report, complete six aspect assessments, ten technical judgments and five
-report-quality questions, and reload without losing saved answers. Optional
-manual cadence uses consecutive catches of the same visible rower. Owner
-exports remain private; technical results have their own CSV and JSON exports.
+1. Open `/owner` and enter the owner key.
+2. Click “Generate tester link.”
+3. Click “Copy tester link.”
+4. Send the invitation only to the five testers.
 
-The hosted `/` now redirects to `/library`; old `/?clip=...` links retain their
-clip selection. Local-only review launchers remain unchanged. The main library
-shows catalog-backed reports rather than manufacturing values or new diagnoses.
+**CAUTION:** Keep videos and credentials out of GitHub. Keep the owner dashboard link and key private.
+These items can give other persons access to private data.
 
-Invitations expire after seven days. The token is in a URL fragment, not its
-query, and the page removes it from browser history before redeeming it by POST.
-Anyone possessing the link can enter until expiry; this is bearer access, not
-individual email/identity verification. Send it only to the invited testers.
-Changing the reviewer-code secret invalidates existing links/access cookies,
-without deleting saved feedback. Keep backups before changing live configuration.
+The service checks for seven recordings, seven reports or diagnostics, original video,
+the specified overlays, and posters. A diagnostic that reports no analysis does not need an overlay. Missing files or a change to the catalog prevent
+link generation. The checks make sure that the files are available. They give no measure of analysis accuracy.
 
-## Actual release checks still required
+Keep the configured clip count and participant responses for each existing study.
 
-After setup, test the real public domain from another device/network. Verify all
-seven actual eights videos, annotations and reports; save an aspect, all five
-quality answers, all ten technical judgments and a manual count, restart the Render service, then confirm restored responses and
-owner exports. Withdraw synthetic test responses before collecting real data.
-The source preparation and test fixtures do NOT complete this live acceptance.
+## Open the study as a tester
 
-The user has conditionally authorized promotion to main if everything is good.
-Until real hosted assets/access/persistence are verified, keep the tested code
-on dev-consolidated and leave main unchanged. Do not resume any old automation.
-A Git update does not contain the private media and cannot make an empty hosted
-study complete. Use the current `StrokeSense-Eights-Review.zip` and set
-`STROKESENSE_EXPECTED_CLIPS` to its actual seven clips. Existing older studies
-can retain their explicitly configured count and their participant responses.
+The invitation opens the hosted Reports library. The service exchanges the signed
+invitation for a secure cookie. Each tester gives consent and gets an isolated session. A browser is sufficient.
 
-## Reproducible software checks
+1. Select “Open report” to examine the saved report or diagnostic.
+2. Select “Review video” to see the video.
+3. Select the source or annotated video.
+4. Complete the aspect assessments, technical judgments and report quality questions.
+5. To measure cadence manually, count catches one after the other for a rower you can see.
+
+The site restores saved answers after a reload. Only the owner can export responses.
+The owner can export technical results as CSV or JSON.
+
+The hosted root redirects to `/library`. An existing `/?clip=...` link keeps its clip
+selection. The library opens reports from the catalog.
+
+## Access controls
+
+The invitation gives access to anyone with the link for seven days. The token is
+in the URL fragment. The page removes the fragment from browser history before it
+sends the token in a POST request.
+
+Make a backup before you change the live configuration. A change to the reviewer-code
+secret cancels existing invitations and cookies. Saved feedback stays in the study.
+
+## Check the live service
+
+1. Open the public address from a different device or network.
+2. Examine the seven original videos, overlays and reports.
+3. Save an aspect assessment, the quality answers, the technical judgments and a manual count.
+4. Restart the Render service.
+5. Check that the service restores the saved answers and owner exports.
+6. Withdraw the test responses before you collect participant data.
+
+## Software tests
 
 ```sh
 python -m unittest discover -s strokesense/hosting_tests -p 'test_*.py' -v
@@ -68,11 +72,9 @@ python strokesense/hosting_tests/browser_tester_links.py
 python strokesense/quality.py
 ```
 
-The new HTTP tests cover expiry/tampering/origin/owner checks, ten report mappings,
-missing assets, independent reviewer data and main-library routing. The browser
-harness runs a real TLS Uvicorn process and Chrome against generated MP4 media,
-ten synthetic reports and five isolated browser contexts. It checks playback,
-seeking, report navigation, ratings, reload and private exports. These are not
-five human participants, real-video analysis or a live Render host. FFmpeg is
-explicitly installed on the CI runner to generate the playback fixture; a missing
-dependency must fail the test rather than silently skip media verification.
+The HTTP tests check token expiration, token changes, request origin and owner access.
+They also check report selection, missing assets, reviewer data and library routing.
+The browser test uses a TLS Uvicorn service, Chrome, synthetic MP4 videos, ten
+synthetic reports and five browser sessions. It checks video playback, seek controls,
+report links, ratings, reloads and private exports. CI uses FFmpeg to make the videos.
+A missing dependency causes the test to fail.

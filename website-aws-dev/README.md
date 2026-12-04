@@ -101,8 +101,8 @@ open reports at zero remaining submissions or legacy byte allowance. The
 legacy seven-day period starts with a successful upload reservation, not by
 viewing the page; it is absent from the per-video policy.
 
-The **Currently analyzing** card retains the active job ID through a refresh,
-then obtains the file name, size, and status from the authenticated job endpoint.
+The **Currently analyzing** card keeps the active job ID through a refresh,
+then gets the file name, size, and status from the authenticated job endpoint.
 It resumes status checks without submitting a second analysis or restoring a
 stale browser-only video URL. An uploaded but unsubmitted job needs an explicit
 **Start uploaded analysis** action with a fresh account eligibility check;
@@ -119,7 +119,7 @@ service-availability guidance until the backend is updated.
 Both analyzer themes and embedded reports follow the selected site theme,
 including the pale inline validation panels in already stored reports.
 
-Public Premium cards retain **Coming soon**, with a gold crown and planned
+Public Premium cards keep **Coming soon**, with a gold crown and planned
 faster turnaround, without byte-budget comparisons, CPU specifications, or an
 unmeasured speed/accuracy claim. Only an account
 whose server response grants `capabilities.premium_cpu_preview` can choose the
@@ -132,7 +132,7 @@ The public `/feedback/` page replaces the private feedback-study invitation.
 Signed-in visitors can rate website usability from **1–5** and optionally leave
 a comment (up to 1,000 characters) once every seven days. The form reads the
 account's authoritative eligibility before submitting and shows its next
-eligible date after acceptance. It retains the draft on rejected or ambiguous
+eligible date after acceptance. It keeps the draft on rejected or ambiguous
 requests and never automatically repeats a submission. Until the deployed API
 supports the weekly contract, the submit button stays unavailable. The
 server-side cooldown is atomic across browsers/devices; it does not depend on
@@ -243,7 +243,7 @@ stable `strokesense-aws-dev.vercel.app` domain once established.
 
 - Free analysis: **100 MB max per video**, **15 analyses per day and 50 per
   month per account**. Once `per-video-v1` is activated, there is no combined
-  weekly upload cap. The UI reads the active policy from the API and retains
+  weekly upload cap. The UI reads the active policy from the API and keeps
   truthful legacy limit guidance until the backend update is verified.
 - Premium remains **Coming soon**, with planned faster report turnaround.
   Features and limits will be announced before launch; the old public 3 GB
@@ -253,7 +253,7 @@ stable `strokesense-aws-dev.vercel.app` domain once established.
   still submits only Free jobs. Billing and the Premium weekly allowance are
   not implemented. See [Premium CPU notes](../infra/aws/PAID_CPU.md).
 - All sizes are decimal MB (1 MB = 1,000,000 bytes).
-- Free reports: 72 hours; the gated paid backend retains reports for 30 days.
+- Free reports: 72 hours; the gated paid backend keeps reports for 30 days.
 - Public-beta CPU analysis: **at most 15 job submissions per UTC day and
   50 per UTC month for each account**, enforced by DynamoDB transactions.
   One account's submissions do not consume another account's limit.
@@ -274,11 +274,11 @@ Feedback, or staff review. PKCE verifier and OAuth state remain in tab storage.
 
 `assets/session.js` remembers the authenticated Cognito session on the current
 website origin and uses the OAuth refresh-token grant to renew expired access
-tokens without another interactive Google sign-in. It retains or replaces
+tokens without another interactive Google sign-in. It keeps or replaces
 refresh tokens as Cognito requires, serializes renewal across tabs when Web
 Locks are available, and preserves the session through temporary network
 errors. Existing access-only tab sessions migrate, but need one interactive
-sign-in after expiry to obtain a refresh token. Browser storage restrictions
+sign-in after expiry to get a refresh token. Browser storage restrictions
 fall back to the current tab and in-memory session.
 
 Explicit sign-out clears both storage copies and tells other open tabs to
@@ -326,4 +326,4 @@ their own authorization. Preserve the active weekly Free policy during updates.
 
 ### Browser profile and free demo recovery
 
-Click the signed-in name in the shared header to edit the display name, or reset it to the Google name. A successful change starts a ten-minute cooldown on this browser, with a live countdown in the editor. Existing names are preserved, and refresh, reset and sign-out/sign-in retain the cooldown. The preference is account-scoped and stored on this browser; it never changes Google/Cognito identity or report ownership. The latest guest demo has a dedicated workspace. On refresh, a tab-scoped opaque job token retrieves the same report and renewed media links using GET only. No report HTML or signed links are persisted, and refresh never submits a new analysis. A deliberate new demo run uses an independent job. The existing report retention still applies.
+Click the signed-in name in the shared header to edit the display name, or reset it to the Google name. A successful change starts a ten-minute cooldown on this browser, with a live countdown in the editor. Existing names are preserved, and refresh, reset and sign-out/sign-in keep the cooldown. The preference is account-scoped and stored on this browser; it never changes Google/Cognito identity or report ownership. The latest guest demo has a dedicated workspace. On refresh, a tab-scoped opaque job token retrieves the same report and renewed media links using GET only. No report HTML or signed links are persisted, and refresh never submits a new analysis. A deliberate new demo run uses an independent job. The existing report retention still applies.

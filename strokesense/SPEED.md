@@ -34,6 +34,6 @@ Unset those variables or set them to1 to restore the defaults. Do not delete the
 
 `metrics.json` records actual network-request count, cache hits, request durations and backend token/timing fields when supplied under `processing.vision`. Use `processing.vision.submitted_images` for actual submitted image count; the historical top-level model_images field counts logical reference/sample inputs before deduplication. Do not call pixel count or test-double timing an observed Qwen speedup.
 
-The first real public-video benchmark in this session timed out on both source-frame samples, yielding no SPM or posture result. Its crop did not clearly reduce the runtime's image-token batches. That failure led to two additional test-first fixes: remove the repeated reference encoding and stop retrying transport timeouts. The corrected live test outcome is recorded in issue109 after retrieval. No accuracy improvement is implied by passing software tests. Private videos were decoded locally but not sent to remote inference. Windows timing and independently labeled model accuracy remain unverified.
+The model timed out on both public-video samples. It gave no stroke rate or posture estimate. The crop showed no clear decrease in image tokens. The benchmark gives no Windows timing or independent accuracy measurements.
 
 Official API background: https://docs.ollama.com/api/chat and https://docs.ollama.com/capabilities/structured-outputs . API support is not rowing-model validation.

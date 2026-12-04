@@ -21,7 +21,7 @@ Sampling starts at the selected reference rather than five seconds before it. So
 
 To explicitly request more averaging, set `STROKESENSE_BLADE_TARGET_CYCLES` to an integer from1 through5 before launching. This means complete intervals, requiring one more entry than intervals. More samples may reduce timing variability but cannot guarantee that a model recognized the correct blade.
 
-Requests remain sequential to avoid multiple large vision-model executions competing for memory. Ollama is asked to retain the model for10minutes between calls. The report/metrics record actual request counts, sampled frames and measured durations. Backend load/prompt/generation durations are saved when returned. No claim of GPU acceleration or real-model wall-clock speedup is made by this update.
+Requests remain sequential to avoid multiple large vision-model executions competing for memory. Ollama is asked to keep the model for10minutes between calls. The report/metrics record actual request counts, sampled frames and measured durations. Backend load/prompt/generation durations are saved when returned. No claim of GPU acceleration or real-model wall-clock speedup is made by this update.
 
 ## Position and contact checks
 

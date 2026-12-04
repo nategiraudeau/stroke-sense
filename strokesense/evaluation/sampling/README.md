@@ -20,15 +20,13 @@ All 296 common source frames have **exactly identical** cached boxes/keypoints.
 Thus inference differences on those frames are not a confound. Tracking, additional
 observations, smoothing and event selection can still contribute to differences.
 Paired catches differ by up to ~0.24 s and finishes by ~0.32 s among the greedy
-nearest-catch matches; the JSON retains every match. These are agreement diagnostics,
+nearest-catch matches; the JSON keeps every match. These are agreement diagnostics,
 not error estimates: neither output is independent ground truth, and a nearest
 match is not proof of event identity. More/fewer accepted cycles is not accuracy.
 
 No sampling default change is justified by this experiment. The same five-sample
 minimum quadratic smoothing window is used at both rates, giving different time
-support. A next experiment should separate observation density from filter time
-support, and test known fast/reversal motion before changing smoothing. Similar
-outputs across rates alone would not establish correctness.
+support. Similar outputs at the two rates give no independent measure of accuracy.
 
 Private artifacts: `results/full-rate-evaluation/` and
 `results/final-pipeline-evaluation/`, including annotated videos, frame snapshots,

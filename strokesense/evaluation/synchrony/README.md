@@ -2,7 +2,7 @@
 
 The previous implementation anchored to whichever rower had the most detected
 catches. It could reuse another rower's catch, omit endpoints of disconnected
-accepted cycles, and retain stale timing fields after evidence disappeared.
+accepted cycles, and keep stale timing fields after evidence disappeared.
 
 The candidate groups observed catch endpoints around a robust crew median.
 Each physical identity contributes once per event; each observed catch is used
@@ -29,11 +29,11 @@ cycles, duplicate identities, false extra catches, a 4/4 crew split, changing
 cadence, invalid evidence, and stale results. The clustered false-catch case
 has one rower with accepted cycles (10,40), (14,44), (70,100), and seven with
 (10,40), (40,70), (70,100). The reference-based method reuses the seven rowers'
-frame-10 catches at reference frame 14 and omits frame 40. The candidate retains
+frame-10 catches at reference frame 14 and omits frame 40. The candidate keeps
 four distinct crew events and excludes that rower's ambiguous early candidates.
 
 Real-footage replay holds tracks, body conditioning, and detected strokes fixed.
-`results.json` retains per-seat values and the candidate's event associations.
+`results.json` keeps per-seat values and the candidate's event associations.
 Mean absolute seat offsets in ms (baseline → candidate):
 
 | Segment | Offset | Supported crew events |

@@ -6,7 +6,7 @@ Use the current `dev/strokesense-2026-10-26` branch after integration. Stop the 
 .\.venv\Scripts\python.exe -u -m strokesense.library --port 8766
 ```
 
-The library-enabled launcher retains uploads, reports, evidence, and removal. The legacy `strokesense.web` launcher also receives the updated selection screen but does not expose library-management routes. Their startup banners are unchanged by this increment.
+The library-enabled launcher keeps uploads, reports, evidence, and removal. The legacy `strokesense.web` launcher also receives the updated selection screen but does not expose library-management routes. Their startup banners are unchanged by this increment.
 
 Open a fresh `http://127.0.0.1:8766/library` tab. For a permission-granted saved clip, click **Choose rowers**; re-uploading or removing it is unnecessary. A new upload with the existing choose-eight-rowers option checked also opens the selection screen.
 
@@ -25,7 +25,7 @@ A ninth selection is refused until a person is deselected. **Reset selection** c
 
 Automatic preview detection requires the existing ONNX Runtime installation and the cached `models/yolo11n-pose.onnx` used by the analyzer. An ordinary missing-model/runtime check returns an explicit fallback message rather than initializing the detector. No new model installer, provider API, cloud processing or dependencies were added. The diagnostic command `python quality.py --doctor` identifies prerequisites; it does not test inference.
 
-**Use manual selection** retains the prior boat-region/touch/numeric controls. A missing model, busy preview, failed detector, no people, or excessive candidates also leaves manual selection available. Preview model work is serialized within the process; one initialized model is reused. There is no cross-request cache of private preview images.
+**Use manual selection** keeps the prior boat-region/touch/numeric controls. A missing model, busy preview, failed detector, no people, or excessive candidates also leaves manual selection available. Preview model work is serialized within the process; one initialized model is reused. There is no cross-request cache of private preview images.
 
 All eight targets must be visible in the first frame. Automatic mode uses the full frame for matching detection geometry; the confirmed eight are the closed selected crew. Manual mode uses its existing fixed region. The detector does not determine which physical boat someone belongs to, and it does not distinguish the coxswain for you.
 

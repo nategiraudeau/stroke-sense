@@ -43,4 +43,4 @@ python -m unittest discover -s strokesense/tests -p test_report_gaps.py -v
 python strokesense/quality.py
 ```
 
-Real-video evaluation is explicit and separate from offline CI. It uses pinned CPU dependencies and official upstream model weights, retains attribution/source/model hashes, and never uploads private user recordings. Source details and results are available in the real-video-comparison workflow artifact.
+Real-video evaluation is explicit and separate from offline CI. It uses pinned CPU dependencies and official upstream model weights, keeps attribution/source/model hashes, and never uploads private user recordings. Source details and results are available in the real-video-comparison workflow artifact.

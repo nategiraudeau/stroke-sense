@@ -120,7 +120,7 @@ If the ZIP or checkout changed, rebuild before a new rollout.
 
 Each newly created Free job records `free_quota_policy=per-video-v1`. Those jobs
 neither reserve nor consume the old byte ledger. Existing weekly-v1, legacy
-lifetime, and paid jobs retain their original reservation/settlement logic, even
+lifetime, and paid jobs keep their original reservation/settlement logic, even
 when completion or failure occurs after the migration. Existing monthly/daily
 submission counters continue unchanged. The worker uses S3 and its unchanged
 compute profile; it does not enforce or settle the account byte ledger.
@@ -132,7 +132,7 @@ settlement uses the immutable policy stored on each job, not that setting.
 
 Before a future reviewed Terraform plan, set `free_allowance_mode = "per_video"`
 in the existing local variables and keep `free_max_video_bytes = 100000000`.
-Retain the legacy byte settings for older jobs. Terraform may then align the
+Keep the legacy byte settings for older jobs. Terraform may then align the
 reconciler's otherwise unused mode with the API. Do not use a whole-stack apply
 to perform the initial code-staging and drain sequence.
 
@@ -140,5 +140,5 @@ The older `deploy-weekly-allowance`, `deploy-api-update`,
 `deploy-review-cooldown`, and `deploy-premium-preview` helpers reject a
 `per_video` API. Do not bypass their check or rerun an old retained rollout to
 re-enable weekly limits; use this helper for the new policy. Private Premium
-worker activation remains a separate deployment that must retain these Lambda
+worker activation remains a separate deployment that must keep these Lambda
 changes when adapted to this policy.

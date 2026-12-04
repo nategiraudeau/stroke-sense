@@ -1,6 +1,6 @@
 # Rowing tracking model revision — 2026-11-10
 
-The core automatic crew tracker now retains seat identity through camera motion,
+The core automatic crew tracker now keeps seat identity through camera motion,
 changing scale, perspective compression, short occlusions, and extra detections.
 This revises the tracking/association model and pose postprocessing; it does not
 train or replace the YOLO neural-network weights. No interface or product-flow
@@ -38,7 +38,7 @@ small total coverage reduction. The improvement is not uniform across clips.
 
 ## Core changes
 
-- Skeleton-aware cleanup retains overlapping rowers instead of deleting the
+- Skeleton-aware cleanup keeps overlapping rowers instead of deleting the
   smaller body box. A confident shoulder/hip pair can suppress a one-sided crop
   duplicate even when its other joints are occluded.
 - Ordered dynamic-programming association explicitly permits missing seats and
@@ -56,7 +56,7 @@ small total coverage reduction. The improvement is not uniform across clips.
 
 `rowing_tracker.py` is used by the existing automatic `crew_tracks` path, including
 its forward/backward passes. Explicit operator-selected identity tracking and
-vision-language blade/contact classification retain their existing association
+vision-language blade/contact classification keep their existing association
 policies. Long-gap geometric seat recovery is not appearance-based person
 re-identification, and camera cuts must still be segmented upstream.
 

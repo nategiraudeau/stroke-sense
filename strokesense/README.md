@@ -108,7 +108,7 @@ and consent enforcement in the analysis API remain future engineering work.
    so boat motion and camera panning cancel out. Feet are usually hidden by the hull, so leg drive is
    measured from the thigh angle rather than the knee.
 4. **Strokes** — catch = hands at full reach with knees up (each cue weighted by how cleanly rhythmic
-   it is, so a hidden wrist can't derail it); finish = the opposite extreme. Slow drift in the body
+   it is, so a hidden wrist cannot derail it); finish = the opposite extreme. Slow drift in the body
    angle (the launch changing its viewing angle) is removed. Arm and shin faults are only judged
    when those joints are tracked reliably.
 5. **Faults** — per stroke, then kept if they recur in ≥25% of strokes:
@@ -145,7 +145,7 @@ Thresholds live in `strokesense/strokes.py` (`FAULTS` and `analyse`) so a coach 
 ## Footage tips
 
 Side-on from the launch, level with the boat, whole crew in frame (e.g. IMG_3942, IMG_3951). Shots
-from behind the stern can't measure body angles.
+from behind the stern cannot measure body angles.
 
 ## Evidence snapshot for coaching verification (Alpha)
 
@@ -212,7 +212,7 @@ up to **three total attempts** (including the initial attempt). A rejected
 candidate receives only machine-readable validator error codes for the next
 attempt; no failed candidate text or exception message is returned. Trusted
 evidence and cue metadata are copied before generation, so the generator
-cannot amend validator inputs via references during the loop. A persistent
+cannot amend validator inputs through references during the loop. A persistent
 failure or generator exception produces `status: withheld` and
 `released: null`. Invalid attempt caps are rejected.
 
@@ -418,7 +418,7 @@ a queueing success does **not** prove decodability or permission.
 Local files cannot be downloaded using HTTP routes.
 Set `--uploads` to move the private upload directory.
 
-Offline integrated-flow checks are available via
+Offline integrated-flow checks are available through
 `python -m unittest discover -s strokesense/tests -p test_upload_analyze.py -v`
 from the repository root. These use **synthetic container headers and a fake
 analysis callback** to exercise upload, job status, report reopen, validated
@@ -490,10 +490,10 @@ job page to visit `/jobs/<job-id>/evidence`. The top overview displays three
 finding entries. These numbers come only from the integrity-checked, stored
 snapshot; they are **not** coaching confidence, diagnostic accuracy, or
 coach-reviewed judgments. The candidate-fault filter only changes the detailed
-rows; the overview explicitly retains whole-snapshot totals.
+rows; the overview explicitly keeps whole-snapshot totals.
 
 The overview uses responsive cards and native links to jump to **Seats**,
-**Stroke times** and **Candidate findings**. Each detailed row retains its
+**Stroke times** and **Candidate findings**. Each detailed row keeps its
 existing stroke/time reference links, optional saved-video navigation and
 CSV/blank human-review exports. Empty result sets show text rather than an
 empty list. The page does not release generated coaching, add a JavaScript
@@ -537,11 +537,11 @@ to a decoded frame or synchronized video player. These denominators are
 segmented strokes, not verified per-fault eligible opportunities or
 measured diagnostic precision/recall.
 
-Successful saved evidence pages also offer **Export stroke evidence (CSV)** via
+Successful saved evidence pages also offer **Export stroke evidence (CSV)** through
 `/api/jobs/<job-id>/strokes.csv`. The export lists one integrity-checked
 stroke per row (seat, index, saved catch/finish times, fault codes), only
 after the same completed-job, permission, job-local path, digest and evidence
-schema checks as the JSON view. The CSV retains segmented observations, not
+schema checks as the JSON view. The CSV keeps segmented observations, not
 coach-reviewed measurements or any calibrated accuracy. Untrusted labels
 beginning with spreadsheet formula characters are prefixed with an apostrophe
 to reduce spreadsheet formula injection risk; downstream software should
@@ -602,7 +602,7 @@ registry with `permission=denied`; original provenance and recording-group
 metadata remain for local audit/reconciliation. A first explicit withdrawal
 also sets a UTC `revoked_utc` timestamp in the private SQLite registry.
 Repeating a withdrawal preserves the original timestamp. Clips imported
-as `denied` (or denied in an older database) retain a null timestamp;
+as `denied` (or denied in an older database) keep a null timestamp;
 the software does not invent when that action happened.
 
 The registry uses SQLite schema version 2 (`PRAGMA user_version`). On first
@@ -666,7 +666,7 @@ verified. You can still open old `report.html` files directly. To regenerate
 a clip with the new version, rerun the CLI; its results will appear in the
 new path-scoped directory. Re-inference may be required on the first run.
 The suffix is based on source *path*, not content: replacing a clip at that
-same path retains the output directory, while the **pose cache identity now
+same path keeps the output directory, while the **pose cache identity now
 streams SHA-256 of the actual video bytes** (as well as size, mtime, analysis
 settings and model digest). This prevents stale reuse even when changed bytes
 have identical size and nanosecond mtime. Older stat-only cache metadata is
@@ -719,7 +719,7 @@ The tool reads at most 2 MiB and prints only aggregate counts/denominators as
 JSON. It does not upload media, load the pose model, contact an LLM, or reveal
 source identifiers on stdout. Invalid/missing/unreviewed input exits nonzero
 with a generic error that does not echo private input paths. This tool cannot
-verify that human review really occurred; no real-video accuracy is claimed.
+make sure that human review really occurred; no real-video accuracy is claimed.
 
 
 ## Local HTTP form framing safeguards (Alpha)
@@ -730,7 +730,7 @@ Duplicate/conflicting length headers, chunked framing and missing body-length
 metadata are rejected before any write. Non-upload form bodies must arrive
 in full within the 5-second socket-read timeout; a clean EOF with too few
 bytes or a stalled sender returns a generic error without submitting an
-analysis or changing a permission claim. Uploads retain their own separate
+analysis or changing a permission claim. Uploads keep their own separate
 bounded size/read timeout and multipart validation. These are local-only
 defenses and are not a substitute for TLS, user authentication or an
 independent security assessment of a publicly exposed service.
@@ -772,7 +772,7 @@ never includes digests or private source paths.
 Upgrading old jobs databases (versions 2 and 3) is **non-destructive**:
 existing rows, videos and reports remain on disk. Historical report or
 evidence surfaces lacking the corresponding saved digest cannot be released
-until a new analysis creates an integrity-checked job. Older jobs that retain
+until a new analysis creates an integrity-checked job. Older jobs that keep
 a valid HTML digest can still open that unchanged report even if their
 metrics digest is unavailable; unbound evidence remains withheld. Checksums
 detect accidental or file-only changes but are **not cryptographic
@@ -848,7 +848,7 @@ real human coach review, or end-to-end inference on genuine footage.
 For a completed, permission-granted job with a saved annotated-video artifact,
 `/jobs/<job_id>/evidence` offers **Watch catch** next to each eligible,
 digest-verified saved stroke. Following the link opens the same job's video
-player at that stroke's catch time via a browser HTML5 media fragment,
+player at that stroke's catch time through a browser HTML5 media fragment,
 `/media/<job_id>#t=<seconds>`. The absolute saved evidence time is adjusted
 by the analysis `start_seconds` because the rendered annotated clip starts
 at time zero even if the original source video was trimmed for analysis.
@@ -1228,7 +1228,7 @@ Do not mix `localhost` and `127.0.0.1` during a form session.
 
 The previous `Referrer-Policy: no-referrer` made native browser POST forms send
 `Origin: null`, which correctly failed the strict Origin gate. The application
-now uses `Referrer-Policy: same-origin`: local forms retain their origin and
+now uses `Referrer-Policy: same-origin`: local forms keep their origin and
 cross-origin referrers remain suppressed. Null/foreign origins and forged tokens
 are still rejected; no Origin/CSRF checks were disabled. See the Fetch standard:
 https://fetch.spec.whatwg.org/#append-a-request-origin-header .
@@ -1282,7 +1282,7 @@ python -m strokesense.web --port 8766
 \`\`\`
 
 Open \`http://127.0.0.1:8766/\` in a **fresh tab after each server restart**
-to obtain the current anti-CSRF token. Do not submit an old saved
+to get the current anti-CSRF token. Do not submit an old saved
 \`/upload\` form. Only import content you have permission to analyze.
 The stored provenance is an **operator claim**, not verified consent.
 Uploads are kept on the local machine; the server does not deploy
@@ -1371,7 +1371,7 @@ use that phase; sequencing faults use the detector's corresponding signal sample
 A still image is context, not proof of a dynamic fault. Unavailable images are
 labelled, not invented. The body-angle chart now has a true legend: blue circles
 for Catch and orange squares for Finish. Previously saved reports are immutable;
-re-analyze to obtain these pictures and the corrected legend.
+re-analyze to get these pictures and the corrected legend.
 
 Verification: `python strokesense/quality.py`; targeted regressions
 `test_selected_crew.py`, `test_selection_web.py`, `test_selection_edges.py`,
