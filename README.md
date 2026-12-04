@@ -462,7 +462,7 @@ The reviewer study is a different project. We keep the previous Render code and 
 > [!CAUTION]
 > Do not deploy a different Render service without approval from the operator. Do not make AWS infrastructure or enable processing with a cost without approval from the operator. If you do these steps, you can cause unwanted costs.
 
-**Documents for operators:** [AWS infrastructure](infra/aws/README.md) · [Upload policy](https://github.com/nategiraudeau/stroke-sense/blob/f6458a374b156f627748c5891a27f9afff17da38/infra/aws/FREE_UPLOAD_POLICY.md) · [Guest demo](infra/aws/README.md#worker-limits) · [Sample worker](infra/aws/README.md#worker-limits) · [Prepared sample verification](https://github.com/nategiraudeau/stroke-sense/blob/f6458a374b156f627748c5891a27f9afff17da38/strokesense/strokesense/sample_data/README.md). The previous Render deployment documents are only for information.
+**Documents for operators:** [AWS infrastructure](infra/aws/README.md) · [Upload policy](#try-strokesense) · [Guest demo](infra/aws/README.md#worker-limits) · [Sample worker](infra/aws/README.md#worker-limits) · Prepared sample verification. The previous Render deployment documents are only for information.
 
 </details>
 
@@ -480,7 +480,7 @@ The reviewer study is a different project. We keep the previous Render code and 
 - [ ] Validation on typical video with labels from coaches ([study template](docs/reviewer-study.md#measure-report-usefulness))
 - [ ] Premium with faster results
 
-The open items are not in the live service. For the eight project criteria, refer to the [selected startup proposal](https://github.com/nategiraudeau/stroke-sense/blob/bafc53beb7a8990ebebf81a5b9a33146a1add922/README-startups/readme-startupSelected.md).
+The open items are not in the live service. For the eight project criteria, refer to the selected startup proposal.
 
 ---
 
