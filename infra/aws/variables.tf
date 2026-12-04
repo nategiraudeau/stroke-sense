@@ -192,7 +192,7 @@ variable "enable_gpu" {
 
   validation {
     condition     = var.enable_gpu == false
-    error_message = "GPU Deep Analysis is not implemented or benchmarked; keep enable_gpu=false and follow GPU_PLAN.md."
+    error_message = "GPU Deep Analysis is not implemented or benchmarked; keep enable_gpu=false. See infra/aws/README.md."
   }
 }
 

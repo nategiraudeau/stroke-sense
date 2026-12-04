@@ -17,7 +17,7 @@
     const xhr=new XMLHttpRequest();xhr.open('POST','/api/setup');xhr.setRequestHeader('Content-Type','application/zip');xhr.setRequestHeader('Authorization','Bearer '+key);xhr.setRequestHeader('X-CSRF-Token',config.csrf);
     xhr.upload.onprogress=event=>{if(event.lengthComputable){progress.value=100*event.loaded/event.total;status.textContent=Math.round(progress.value)+'% uploaded'+(progress.value===100?' — validating study files…':'');}};
     xhr.onerror=()=>{status.textContent='Upload interrupted. Reload to check whether setup completed before retrying.';b.disabled=false;};
-    xhr.onload=()=>{let result;try{result=JSON.parse(xhr.responseText);}catch{status.textContent='Host rejected the upload. Check Render logs or use the authenticated SCP transfer described in RENDER_DEPLOY.md.';b.disabled=false;return;}
+    xhr.onload=()=>{let result;try{result=JSON.parse(xhr.responseText);}catch{status.textContent='Host rejected the upload. Check Render logs or use the authenticated SCP transfer described in docs/reviewer-study.md.';b.disabled=false;return;}
      if(xhr.status!==201){status.textContent=String(result.error||'Upload failed').replaceAll('_',' ');b.disabled=false;return;}
      status.textContent=result.clip_count+' clips installed. Open Tester invitations to create a reviewer-only link.';
      const a=document.createElement('a');a.href='/#owner='+encodeURIComponent(key);a.textContent='Open private owner dashboard';
