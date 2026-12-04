@@ -33,6 +33,7 @@ These operations can add costs.
 2. Use an approved S3 state bucket with encryption, versioning, and “Block Public Access”.
 
 3. Copy [the backend example](backend.s3.tf.example) to `backend.tf`.
+   Use a bucket in a different stack.
 
 4. Set the bucket name in `backend.tf`. Keep encryption and locking on.
 
@@ -47,7 +48,9 @@ These operations can add costs.
 Keep the Google OAuth client secret in a private secret store. Terraform state
 and plan files can contain secrets. Keep these files out of GitHub.
 Use `terraform init -reconfigure` for a new backend.
-If there is local state, examine the migration before you use `terraform init -migrate-state`.
+If local state contains the stack, examine the migration before you use
+`terraform init -migrate-state`. Use `terraform plan -out` to save the plan
+for review.
 
 ## Connect the website
 
@@ -67,8 +70,8 @@ check the worker, quotas, refunds, and cost alerts. Upload a test video. Then op
 ## Worker limits
 
 Free jobs use 2 vCPUs and 4 GiB of memory. The private Premium CPU preview
-uses 4 vCPUs and 8 GiB. Keep processing with a cost off. Keep `enable_gpu=false`.
-Keep email addresses out of the CPU preview allowlist. Use the account IDs in the allowlist variable.
+uses 4 vCPUs and 8 GiB. Keep `enable_paid_cpu_analysis=false` and `enable_gpu=false`.
+For the private preview, use Cognito `sub` values in `premium_cpu_preview_subs`.
 
 The CPU worker image contains the analysis files for the full public sample.
 The worker checks the files before it uses them. Guest jobs use guest IDs and quotas. Private videos use the full analysis pipeline.
@@ -80,12 +83,14 @@ Send a Cognito bearer token for account routes. The handler makes sure that the 
 
 | Function | Routes |
 | --- | --- |
-| Health and account | `GET /health`, `GET /account` |
+| Public health | `GET /health` |
+| Public sample | `GET /public/sample`, `POST /public/sample` |
+| Account | `GET /account` |
 | Multipart upload | `POST /uploads/start`, `POST /uploads/part`, `POST /uploads/complete`, `POST /uploads/abort` |
-| Jobs | `POST /analysis/jobs`, `GET /analysis/jobs`, `GET /analysis/jobs/{job_id}` |
-| Reports | `GET /reports/{job_id}`, `GET /reports/{job_id}/artifacts` |
+| Jobs | `POST /analysis/jobs`, `GET /analysis/jobs`, `GET /analysis/jobs/{id}`, `POST /analysis/jobs/{id}/delete` |
+| Reports | `GET /reports/{id}`, `GET /reports/{id}/artifacts` |
 | Website ratings | `GET /feedback`, `POST /feedback` |
-| Admin review | `POST /analysis/jobs/{job_id}/review`, `GET /admin/jobs`, `GET /admin/videos/{job_id}` |
+| Admin review | `POST /analysis/jobs/{id}/review`, `GET /admin/jobs`, `GET /admin/videos/{id}` |
 
 Use each multipart URL in full. Save the `ETag` for each part.
 Send the part numbers and the related ETags when you complete the upload.

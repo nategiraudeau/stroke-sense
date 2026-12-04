@@ -1,7 +1,7 @@
 # Local analysis
 
-Use Python 3 and a CPU. The CLI downloads the ONNX model if necessary.
-Install FFmpeg for MP4 output. Without FFmpeg, the CLI writes WebM video.
+Use Python 3.10 as the minimum version. The CLI uses the CPU and downloads the ONNX model if necessary.
+Install FFmpeg for annotated MP4 output. Without an FFmpeg encoder, the CLI can write the HTML report and metrics.
 
 ## Install on macOS or Linux
 
@@ -23,6 +23,8 @@ python -m pip install -r requirements.txt
 
 ## Analyze a clip
 
+Start these commands from `strokesense/` with the virtual environment active.
+
 For a crew video, use this command to analyze 30 seconds from 0:05.
 
 ```sh
@@ -35,8 +37,10 @@ For one rower on an erg, use this command.
 python -m strokesense.cli path/to/erg.mp4 --single
 ```
 
-Open `report.html` in the clip folder in `results/`. That folder also has
-the annotated video and `metrics.json`. The CLI uses the saved pose detections if the input, model, and settings are the same. Use `--fresh` to do pose analysis again.
+Open `report.html` in the clip folder in `results/`. Look in the same folder
+for `metrics.json` and the annotated MP4, if available. The CLI uses saved
+pose detections if the input, model, and settings are the same. Use `--fresh`
+to do pose analysis again.
 
 ## Open the private library
 
@@ -52,12 +56,16 @@ results private. The SQLite registry can contain source paths and consent record
 
 ## Check the software
 
+Start these commands from `strokesense/`. The first command installs the CI dependencies.
+
 ```sh
 python -m pip install -r requirements-demo-hosted.txt -c constraints-aws-cpu.txt
 python quality.py
 ```
 
-The tests use synthetic input. To measure accuracy, use labels from source video. Do not use model output to make the labels. See the [reviewer study](../docs/reviewer-study.md).
+Use `python quality.py --doctor` to check the local installation without a model download.
+
+The offline tests use synthetic input. To measure accuracy, use labels from source video. Do not use model output to make the labels. See the [reviewer study](../docs/reviewer-study.md).
 
 For the offline tools, use these commands.
 
