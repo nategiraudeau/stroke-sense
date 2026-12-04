@@ -30,7 +30,7 @@ Duplicate crop detections are merged using shared confident torso landmarks, red
 
 Actual YOLO11n-pose CPU inference was tested on two CC BY-SA4.0 Commons development videos: Splash tv's Rowing boat racing 8-man + cox, and Jan Ainali's Rowing in Amsterdam. On a25-frame8-rower sample, observed assignments improved171/200->183/200, but some individual slots declined and no identity ground truth was available. On the longer150-frame segment, BOTH strict and short-gap processing produced onlyONE usable stroke, and no rower reached five. The overall detection/tracking quality task remains open in#103. More boxes/coverage do not establish accuracy; no empirical coaching claim is made.
 
-Synthetic eight-cycle dropout regression improved0->7 usable cycles without changing487/495 actual observed frames. Serial and parallel multiple-cycle results match. The complete local offline suite passed531executions plus four legacy checks. See root llm.md and#102–#104 for exact commands, real-model artifacts and limitations. Human/Windows validation remains pending.
+Synthetic eight-cycle dropout regression improved0->7 usable cycles without changing487/495 actual observed frames. Serial and parallel multiple-cycle results match. The complete local offline suite passed531executions plus four legacy checks. See upstream issues #102–#104 for real-model results and limitations. Human/Windows validation remains pending.
 
 ## Reproduce tests
 
@@ -43,4 +43,4 @@ python -m unittest discover -s strokesense/tests -p test_report_gaps.py -v
 python strokesense/quality.py
 ```
 
-Real-video evaluation is explicit and separate from offline CI. It uses pinned CPU dependencies and official upstream model weights, retains attribution/source/model hashes, and never uploads private user recordings. Source pages and complete observed results are in llm.md and the real-video-comparison workflow artifact.
+Real-video evaluation is explicit and separate from offline CI. It uses pinned CPU dependencies and official upstream model weights, retains attribution/source/model hashes, and never uploads private user recordings. Source details and results are available in the real-video-comparison workflow artifact.

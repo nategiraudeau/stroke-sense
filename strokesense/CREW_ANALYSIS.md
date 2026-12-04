@@ -24,7 +24,7 @@ Unselected tasks are absent from requests and report sections. Every selected ID
 
 Software tests cover strict task/identity schemas, all-eight retention, background-reference mismatch, unknown members, duplicate boxes, invalid times/coordinates, wrong IDs, no old fallback, synthetic two-entry rate, only-position work, actual local form requests and native browser controls. The final local suite passed599 executions plus4legacy synthetic checks. These establish program behavior, NOT real visual accuracy.
 
-The real Qwen3-VL test on licensed public footage did NOT establish eight-person success. Official Ollama0.40.13 with qwen3-vl:4b loaded, but a simple marked-reference localization image request timed out after150.10seconds without predictions on the GitHub CPU runner. Source/model provenance and blocker are saved in `evaluation/crew-model-attempt.json`. The earlier Ollama0.12.6 attempt failed compatibility before inference. A successful workflow only meant the blocker was saved. No claim of real eight-rower rate, posture or tracking accuracy is supported by this experiment.
+On licensed public footage, the Qwen3-VL 4B localization request timed out before returning predictions. Eight-rower stroke rate, posture and tracking accuracy still need validation on real footage.
 
 Your private uploaded clip was visually inspected and decoded locally, not uploaded for remote model inference. Its opening view contains eight distinct foreground rowers plus another crew; no whole-video quality excuse is being asserted. The supplied Windows localhost reports remain inaccessible from this environment. Windows/live-model/private-recording accuracy and runtime remain unverified.
 

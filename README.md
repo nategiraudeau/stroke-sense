@@ -439,8 +439,7 @@ stroke-sense/
 │   ├── aws_app/            Lambda API, limits, guest demo, Batch worker, reconciliation
 │   └── tests/              Detector tests
 ├── infra/aws/              Terraform and deployment and verification tools
-├── docs/                   Evaluation documents and README images
-└── README-startups/        Startup proposals and project criteria
+└── docs/                   Evaluation documents and README images
 ```
 
 <details>
@@ -480,7 +479,7 @@ The reviewer study is a different project. We keep the previous Render code and 
 - [ ] Validation on typical video with labels from coaches ([study template](docs/ALPHA_7_ROWERS_VALIDATION.md))
 - [ ] Premium with faster results
 
-The open items are not in the live service. For the eight project criteria, refer to the [selected startup proposal](README-startups/readme-startupSelected.md).
+The unchecked items are planned.
 
 ---
 
