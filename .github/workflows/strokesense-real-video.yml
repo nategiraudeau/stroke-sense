@@ -1,9 +1,6 @@
 name: StrokeSense opt-in real video inspection
 
 on:
-  push:
-    branches: ['dev/2026-11-01-1927-report-gaps']
-    paths: ['.github/workflows/strokesense-real-video.yml']
   workflow_dispatch:
 
 permissions:
