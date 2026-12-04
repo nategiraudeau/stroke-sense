@@ -1,9 +1,5 @@
 name: Verify public StrokeSense Render demo
 on:
-  push:
-    branches: [strokesense-render-live]
-    paths:
-      - .github/workflows/strokesense-render-live-smoke.yml
   workflow_dispatch:
 
 permissions:

@@ -1,12 +1,12 @@
-# This isolated branch deploys ONLY the compute-backed live demo. The survey site is unchanged.
+# This Blueprint deploys the compute-backed live demo from main.
 # Paid 2 CPU / 4 GB Render instance: owner must accept charges in Render.
 # Do not deploy or switch plans without approval.
 services:
   - type: web
     name: strokesense-real-analysis-demo
     runtime: python
-    repo: https://github.com/KemalGC/CS4501_Startup
-    branch: strokesense-render-live
+    repo: https://github.com/nategiraudeau/stroke-sense
+    branch: main
     rootDir: strokesense
     plan: 2c-4g
     region: virginia

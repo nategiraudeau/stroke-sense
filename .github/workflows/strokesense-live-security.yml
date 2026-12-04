@@ -2,7 +2,7 @@ name: StrokeSense live security checks
 
 on:
   push:
-    branches: [main, strokesense-render-live]
+    branches: [main]
     paths:
       - 'strokesense/strokesense/**'
       - 'strokesense/tests/test_hosted_cancel.py'
@@ -12,7 +12,7 @@ on:
       - 'render.yaml'
       - '.github/workflows/strokesense-live-security.yml'
   pull_request:
-    branches: [main, strokesense-render-live]
+    branches: [main]
     paths:
       - 'strokesense/strokesense/**'
       - 'strokesense/tests/test_hosted_cancel.py'

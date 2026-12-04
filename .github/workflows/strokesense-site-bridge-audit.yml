@@ -1,8 +1,5 @@
 name: Inspect public StrokeSense study and demo bridge
 on:
-  push:
-    branches: [strokesense-render-live]
-    paths: ['.github/workflows/strokesense-site-bridge-audit.yml']
   workflow_dispatch:
 permissions:
   contents: read

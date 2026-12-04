@@ -1,7 +1,7 @@
 name: StrokeSense hosted review checks
 on:
   push:
-    branches: ['main', 'dev/**', 'dev-consolidated']
+    branches: [main]
     paths: ['render.yaml', 'strokesense/**', '.github/workflows/strokesense-hosted.yml']
   workflow_dispatch:
 permissions:

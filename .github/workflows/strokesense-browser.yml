@@ -2,10 +2,7 @@ name: StrokeSense native browser form
 
 on:
   push:
-    branches:
-      - 'dev/**'
-      - 'main'
-      - 'dev-consolidated'
+    branches: [main]
     paths:
       - 'strokesense/**'
       - '.github/workflows/strokesense-browser.yml'
