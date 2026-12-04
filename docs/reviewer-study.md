@@ -20,20 +20,27 @@ private. It contains participant responses.
 
 **CAUTION:** Get permission to show the clips. Get approval for the Render costs before deployment.
 
-1. Select the repository and branch in Render.
+Use a web service for the reviewer app. The two Render Blueprints in this
+repository start the analysis demo.
 
-2. Use [the Blueprint](../render.yaml).
+From `strokesense/`, install `requirements-hosted.txt`. Use this start command
+with one worker.
 
-3. Set `STROKESENSE_EXPECTED_CLIPS` to the number of clips in the package.
+```sh
+uvicorn strokesense.feedback_hosted:create_app --factory --host 0.0.0.0 --port "$PORT" --workers 1
+```
 
-4. Open `/setup` on the HTTPS service.
+Mount a Render disk at `/var/data`. Keep `/var/data/study/.feedback` on this disk.
 
-5. Enter `STROKESENSE_OWNER_KEY` from the Render environment.
+| Variable | Value |
+| --- | --- |
+| `STROKESENSE_OWNER_KEY` | A private key of 32 to 256 characters |
+| `STROKESENSE_REVIEW_CODE` | A different private value of 16 to 256 characters |
+| `STROKESENSE_EXPECTED_CLIPS` | The clip count in the package. The default is seven. |
+| `STROKESENSE_PUBLIC_ORIGIN` | The HTTPS origin if it is different from `RENDER_EXTERNAL_URL` |
 
-6. Upload the complete study ZIP.
+Open `/setup` on the HTTPS service. Enter the owner key. Upload the study ZIP.
 
-Keep `/var/data/study/.feedback` on the Render disk.
-If you use a different domain, set `STROKESENSE_PUBLIC_ORIGIN` to its full HTTPS origin.
 If the host rejects the upload, transfer the ZIP to `/var/data/study-upload.zip`
 with authenticated SCP. Use this command in the Render shell.
 
@@ -65,7 +72,7 @@ python -m strokesense.feedback_pack --archive /var/data/study-upload.zip --data-
 
 4. Send the link only to the reviewers.
 
-The link gives access for seven days. Keep the owner key private.
+The link gives access to the study for seven days. Keep the owner key private.
 
 ## Measure report usefulness
 
@@ -94,6 +101,10 @@ Compare the study results with these values.
 - Agreement of 75% or more on technique labels.
 
 Synthetic software tests give no measure of these values.
+
+The tool uses stopwatch times only if both times are available for the same
+participant. It reports median times and counts for `detail_preserved` and
+`actionable`. Use the fault labels to calculate agreement.
 
 From `strokesense/`, check the CSV with this command.
 
